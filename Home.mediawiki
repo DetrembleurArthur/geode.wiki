@@ -1,0 +1,33 @@
+Welcome to the geode wiki!
+
+# Geode
+
+## Description
+
+Geode is a Java network library that's make network programming easyier.
+It provides a way to the programmer to only focus itself on the buisness logic of his network application.
+
+This library provides:
+1. make protocols over TCP
+2. make protocols over UDP
+3. use MQTT protocol
+
+
+## TCP Server
+
+### configuration file
+The configuration file is in YAML format.
+The structure is:
+servers:
+    idOfYourServer:
+        host: ipOfYourServer
+        port: portOfYourServer
+        protocols:
+            - class path to your server protocol
+            - ...
+
+All of the servers of your application must be in the 'servers' section.
+Each of them have an id that you choose.
+In the section of each server, you have to specify the host ip, the host port and the protocol classes of your server.
+
+
