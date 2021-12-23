@@ -24,16 +24,16 @@ Protocol:
 
 Code:
 
-Client:
-configuration file:
-`clients:
-  myClient:
-    host: 0.0.0.0
-    port: 50000
-    protocol: com.clients.ClientProtocol`
+> Client:
+> configuration file:
+> clients:
+>   myClient:
+>     host: 0.0.0.0
+>     port: 50000
+>     protocol: com.clients.ClientProtocol
 
 client protocol class:
-`@Protocol("uppercase-protocol")
+@Protocol("uppercase-protocol")
 class ClientProtocol
 {
 	@Control
@@ -41,10 +41,10 @@ class ClientProtocol
 	{
 		System.out.println("uppercase message: " + message);
 	}
-}`
+}
 
 main client:
-`
+
 class MainClient
 {
 	public void main(String[] args)
@@ -56,20 +56,20 @@ class MainClient
 		handler.send(GeodeQuery.simple("obtain_upperase").pack("client message"));
 	}
 }
-`
+
 
 server configuration file:
-`servers:
+servers:
   myServer:
     host: 0.0.0.0
     port: 50000
     backlog: 5
     protocols: 
         - com.servers.ServerProtocol
-`
+
 
 server protocol class:
-`@Protocol("uppercase-protocol")
+@Protocol("uppercase-protocol")
 class ServerProtocol
 {
 	@Control
@@ -78,10 +78,10 @@ class ServerProtocol
 		return GeodeQuery.success("obtain_upperase").pack(message.toUppercase());
 	}
 }
-`
+
 
 main server:
-`class MainServer
+class MainServer
 {
 	public void main(String[] args)
 	{
@@ -89,4 +89,4 @@ main server:
 		geode.init("server.yml");
 		geode.launchServer("myServer");
 	}
-}`
+}
